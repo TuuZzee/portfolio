@@ -1,5 +1,5 @@
 import type { EducationId, ExperienceId, RoleId } from '../facts.ts';
-import { locations, technologies } from '../facts.ts';
+import { locations, technologies as tech } from '../facts.ts';
 import type {
   EducationCopy,
   ExperienceCopy,
@@ -10,15 +10,15 @@ import type {
 
 export const en = {
   metadata: {
-    title: 'Guillaume Becker | Engineering Leader & Software Architect',
+    title: 'Guillaume Becker | Senior Software Engineer & Engineering Leader',
     description:
-      'Software engineering leader based in Seoul. Experience in frontend architecture, engineering teams, platform development, and hands-on software delivery.',
+      'Senior software engineer and engineering leader based in Seoul, with experience in full-stack development, software architecture, product engineering, and applied AI.',
   },
   hero: {
-    discipline: 'Software Engineering',
-    heading: 'Engineering Leader & Software Architect',
+    discipline: 'Software Engineering · Full-Stack · Applied AI',
+    heading: 'Senior Software Engineer & Engineering Leader',
     introduction:
-      "I'm a software engineer based in Seoul with 11+ years of experience building web products, leading frontend teams, and improving the platforms behind them. I enjoy working on architecture and engineering practices while staying hands-on with the codebase and systems.",
+      "I'm a software engineer based in Seoul with 11+ years of experience building software products, designing application architectures, and leading engineering teams. I combine hands-on full-stack development with technical leadership, product engineering, and a growing focus on applied AI.",
     action: 'Explore my work',
   },
   sections: {
@@ -30,11 +30,12 @@ export const en = {
     contact: { title: 'Get in touch', navigationLabel: 'Contact' },
   },
   about: [
-    "My background covers industrial SaaS, IoT, language learning, and fintech. I've worked across product development, frontend architecture, team leadership and developer experience, including modernizing existing applications and building shared foundations for new products.",
-    "I enjoy helping teams make practical technical decisions, improving the way software is built and maintained, and staying involved in implementation. Recently, I've also been exploring Python, FastAPI, and applied AI workflows.",
+    "My background spans industrial SaaS, IoT, EdTech, and fintech. I've worked across frontend and backend development, software architecture, product delivery, and engineering leadership.",
+    'I enjoy building software products end-to-end, from defining technical requirements and designing system architectures to implementation, testing, and deployment. My recent independent projects include full-stack platforms built with TypeScript and Python, backend APIs, databases, and AI-powered integrations.',
+    'I place particular importance on maintainability, reliability, security, and aligning engineering decisions with product needs.',
   ],
   contact:
-    "If you'd like to talk about engineering leadership, frontend architecture, or software projects, you can reach out through LinkedIn.",
+    "If you'd like to discuss software engineering, product development, applied AI, or engineering leadership, you can reach out through LinkedIn.",
   links: { linkedin: 'LinkedIn', github: 'GitHub' },
   experienceDetails: { show: 'View details', hide: 'Hide details' },
 } as const;
@@ -49,12 +50,12 @@ export const selectedWork = [
       'Led the migration of a legacy React application toward a modular Next.js frontend platform. The migration was designed to let old and new pages coexist, so the team could improve the architecture while continuing product development.',
   },
   {
-    id: 'foundations',
-    employerId: 'glassdome',
-    title: 'Building reusable frontend foundations',
-    context: 'Industrial software',
+    id: 'exchangeScalability',
+    employerId: 'korbit',
+    title: 'Evolving a cryptocurrency exchange during rapid growth',
+    context: 'Full-stack engineering & scalability',
     summary:
-      'Established a frontend platform for manufacturing sustainability workflows, with separate admin and customer applications that share domain features and common infrastructure.',
+      "Designed and implemented a stop order system in collaboration with the company's trader, using Ruby on Rails and asynchronous background jobs to handle retries, concurrent execution, and duplicate order prevention. Contributed to the migration of the exchange web application from Heroku to AWS as part of a broader effort to separate web and API services during a period of rapid market growth.",
   },
   {
     id: 'practices',
@@ -79,7 +80,7 @@ export const roleTitles = {
 export const experienceCopy = {
   glassdome: {
     summary:
-      'Led frontend engineering and contributed hands-on to architecture, platform modernization, and product delivery. Worked across shared Next.js/React applications, engineering standards, CI/CD, testing, localization, and collaboration with Product, Design, QA and backend teams.',
+      'Led frontend engineering and worked with backend, Product, Design, and QA teams to modernize the platform while delivering new features. Helped design shared authentication and API foundations, established frontend engineering standards, and contributed to applied AI research, proofs of concept, security, and compliance.',
     details: [
       'Led a frontend team that numbered up to seven engineers when I joined, with mentoring, technical direction, hiring involvement and delivery coordination.',
       'Assessed legacy frontend applications and drove a phased migration toward a modular React/Next.js workspace alongside ongoing product delivery.',
@@ -106,7 +107,7 @@ export const experienceCopy = {
   },
   plutusds: {
     summary:
-      'Combined frontend leadership and product responsibilities on cryptocurrency exchange and DeFi products, from customer interfaces to shared frontend foundations and release work.',
+      'Managed products and led frontend engineering for cryptocurrency exchange and DeFi applications. Helped build customer-facing applications and shared frontend infrastructure, and supported releases and operational tooling.',
     details: [
       'Combined product management and frontend leadership for cryptocurrency exchange and DeFi products.',
       'Helped deliver customer interfaces and reusable frontend foundations, and supported release processes and operational tooling.',
@@ -114,10 +115,16 @@ export const experienceCopy = {
   },
   korbit: {
     summary:
-      'Built customer-facing and internal fintech applications, working across frontend, backend, and cloud infrastructure for cryptocurrency exchange and related services.',
+      'Developed and maintained cryptocurrency trading and financial services across frontend, backend, and cloud infrastructure. Contributed to trading functionality, application modernization, external financial service integrations, scalability initiatives, and production operations.',
     details: [
-      'Contributed to customer-facing and internal exchange, trading, remittance and administrative services.',
-      'Worked across frontend, backend and infrastructure using React, Ruby on Rails, GraphQL and AWS.',
+      "Designed and implemented a stop order system in collaboration with the company's trader, using Ruby on Rails and delayed_job for asynchronous order processing, with mechanisms to handle retries, concurrent execution, and duplicate order prevention.",
+      'Contributed to integrating additional cryptocurrencies into the exchange platform.',
+      'Developed both frontend and backend functionality for remittance workflows integrating external financial services with exchange accounts.',
+      'Introduced React into an existing Rails application previously relying on jQuery.',
+      'Contributed to migrating the exchange web application from Heroku to AWS, alongside a broader architectural effort to separate web and API services.',
+      'Participated in on-call rotations, production incident resolution, and infrastructure monitoring using PagerDuty and Papertrail.',
+      'Participated in hot wallet operations, supporting customer withdrawals through multi-signature transaction controls.',
+      'Worked with GraphQL and contributed to internal administration tools.',
     ],
   },
   earlier: {
@@ -129,84 +136,111 @@ export const experienceCopy = {
 
 export const skillGroups = [
   {
-    id: 'leadership',
-    title: 'Leadership & Architecture',
+    id: 'backend',
+    title: 'Full-Stack & Backend Engineering',
     items: [
-      'Frontend architecture',
-      'Engineering management',
-      'Team leadership',
-      'Technical strategy',
-      'Mentoring',
-      'Code reviews',
-      'Design systems',
-      'Monorepos',
+      tech.typescript,
+      tech.javascript,
+      tech.node,
+      tech.nest,
+      tech.python,
+      tech.fastapi,
+      tech.rails,
+      'REST APIs',
+      tech.graphql,
+      tech.openapi,
+      tech.sql,
+      tech.postgres,
+      tech.drizzle,
+      tech.zod,
+      'Authentication & authorization',
+      'API design & validation',
+      'Asynchronous processing',
+      'Background jobs',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'Applied AI & Integrations',
+    note: 'Practical experience gained through professional research, proofs of concept, and independent full-stack projects.',
+    items: [
+      'LLM integration',
+      tech.openai,
+      `Model Context Protocol (${tech.mcp})`,
+      'Structured LLM outputs',
+      'Data retrieval & processing',
+      'Human-in-the-loop workflows',
+      'AI-assisted engineering',
     ],
   },
   {
     id: 'frontend',
-    title: 'Frontend & Platform',
+    title: 'Frontend Engineering',
     items: [
-      technologies.typescript,
-      technologies.javascript,
-      technologies.react,
-      technologies.next,
-      technologies.redux,
-      technologies.rtk,
-      technologies.jotai,
-      technologies.mobx,
-      technologies.recoil,
-      technologies.tanstack,
-      technologies.reactHookForm,
-      technologies.reactIntl,
-      technologies.tailwind,
-      technologies.shadcn,
-      technologies.nivo,
-      technologies.storybook,
-      technologies.chromatic,
+      tech.react,
+      tech.next,
+      'State management',
+      tech.tanstack,
+      tech.tailwind,
+      'Design systems',
+      'Data visualization',
+      'Accessibility',
+      'Frontend architecture',
+      'Internationalization',
+      tech.storybook,
+    ],
+  },
+  {
+    id: 'leadership',
+    title: 'Architecture & Leadership',
+    items: [
+      'Software architecture',
+      'System design',
+      'Application scalability',
+      'Service separation',
+      'Engineering management',
+      'Team leadership',
+      'Technical strategy',
+      'Product engineering',
+      'Mentoring',
+      'Monorepos',
+      'Engineering governance',
     ],
   },
   {
     id: 'quality',
     title: 'Engineering Quality & Delivery',
     items: [
-      technologies.actions,
-      technologies.cicd,
-      technologies.playwright,
-      technologies.jest,
-      technologies.vitest,
-      technologies.testingLibrary,
+      tech.cicd,
+      tech.actions,
+      tech.playwright,
+      tech.jest,
+      tech.vitest,
+      tech.pytest,
+      'Integration testing',
+      'Code reviews',
       'Release processes',
-      'Engineering standards',
-      'Monitoring',
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'Backend & Applied AI',
-    note: 'Python, FastAPI and LLM integration are recent hands-on work and exploration.',
-    items: [
-      technologies.node,
-      technologies.python,
-      technologies.fastapi,
-      'REST APIs',
-      technologies.graphql,
-      technologies.sql,
-      'LLM integration',
-      'AI-assisted engineering',
+      'Production operations',
+      'Incident management',
+      'Security & compliance',
     ],
   },
   {
     id: 'cloud',
-    title: 'Cloud, Infrastructure & Observability',
+    title: 'Cloud & Observability',
     items: [
-      technologies.aws,
-      technologies.cloudflare,
-      technologies.docker,
-      technologies.vercel,
-      technologies.sentry,
-      technologies.posthog,
-      technologies.openTelemetry,
-      technologies.grafana,
+      tech.aws,
+      tech.heroku,
+      tech.docker,
+      tech.railway,
+      tech.cloudflare,
+      tech.vercel,
+      tech.sentry,
+      tech.posthog,
+      tech.openTelemetry,
+      tech.grafana,
+      tech.pagerDuty,
+      tech.papertrail,
     ],
   },
 ] satisfies readonly SkillGroup[];
@@ -243,12 +277,20 @@ export const englishContent = {
   independentProjects: {
     title: 'Independent projects',
     sourceLink: 'View source',
+    liveLink: 'Live application',
+    overviewLink: 'Engineering overview',
     projects: {
+      publishingHub: {
+        title: 'Publishing Hub',
+        context: 'Full-Stack Engineering · MCP Integration',
+        summary:
+          'A full-stack content publishing platform with editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Built with Next.js, NestJS, and PostgreSQL, it separates AI-assisted content creation from human-controlled review and publication.',
+      },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
-        context: 'Applied AI · Data visualization',
+        context: 'Applied AI · Backend Engineering · Data Analytics',
         summary:
-          'An experimental full-stack application for exploring clinical trial data through natural-language questions and interactive charts. Combines AI-assisted query interpretation with deterministic data aggregation and optional source citations.',
+          'An experimental full-stack application that translates natural-language questions into structured clinical trial queries. A Python backend combines LLM-powered query interpretation with deterministic data retrieval and aggregation, supporting interactive visualizations and verifiable source citations.',
       },
     },
   },

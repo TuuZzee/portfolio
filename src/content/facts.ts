@@ -1,4 +1,4 @@
-import type { EducationFact, ExperienceFact } from './schema';
+import type { EducationFact, ExperienceFact, IndependentProjectFact } from './schema';
 
 export const locations = {
   seoul: 'Seoul, South Korea',
@@ -12,30 +12,32 @@ export const technologies = {
   javascript: 'JavaScript',
   react: 'React',
   next: 'Next.js',
-  redux: 'Redux Toolkit',
-  rtk: 'RTK Query',
-  jotai: 'Jotai',
-  mobx: 'MobX',
-  recoil: 'Recoil',
-  tanstack: 'TanStack (Query / Table)',
-  reactHookForm: 'React Hook Form',
-  reactIntl: 'React Intl',
+  tanstack: 'TanStack Query / Table',
   tailwind: 'Tailwind CSS',
-  shadcn: 'shadcn/ui',
-  nivo: 'Nivo',
   storybook: 'Storybook',
-  chromatic: 'Chromatic',
   actions: 'GitHub Actions',
   cicd: 'CI/CD',
   playwright: 'Playwright',
   jest: 'Jest',
   vitest: 'Vitest',
-  testingLibrary: 'React Testing Library',
+  pytest: 'Pytest',
+  nest: 'NestJS',
+  rails: 'Ruby on Rails',
+  openapi: 'OpenAPI',
+  postgres: 'PostgreSQL',
+  drizzle: 'Drizzle ORM',
+  zod: 'Zod',
+  openai: 'OpenAI API',
+  mcp: 'MCP',
+  heroku: 'Heroku',
+  railway: 'Railway',
+  pagerDuty: 'PagerDuty',
+  papertrail: 'Papertrail',
   node: 'Node.js',
   python: 'Python',
   fastapi: 'FastAPI',
   graphql: 'GraphQL',
-  sql: 'SQL/PostgreSQL',
+  sql: 'SQL',
   aws: 'AWS',
   cloudflare: 'Cloudflare',
   docker: 'Docker',
@@ -59,10 +61,36 @@ export const publicLinks = {
 
 export const independentProjects = [
   {
+    id: 'publishingHub',
+    technologies: [
+      technologies.typescript,
+      technologies.nest,
+      technologies.next,
+      technologies.postgres,
+      technologies.drizzle,
+      technologies.zod,
+      technologies.mcp,
+      technologies.railway,
+    ],
+    repositoryUrl: 'https://github.com/TuuZzee/publication-hub',
+    liveUrl: 'https://web-production-6afe6e31.up.railway.app',
+    overviewUrl: 'https://github.com/TuuZzee/publication-hub/blob/main/docs/portfolio-overview.md',
+  },
+  {
     id: 'clinicalTrialsExplorer',
+    technologies: [
+      technologies.python,
+      technologies.fastapi,
+      technologies.openai,
+      technologies.next,
+      technologies.react,
+      technologies.typescript,
+      technologies.pytest,
+      technologies.playwright,
+    ],
     repositoryUrl: 'https://github.com/TuuZzee/clinical-trials-explorer',
   },
-] as const;
+] as const satisfies readonly IndependentProjectFact[];
 
 export type IndependentProjectId = (typeof independentProjects)[number]['id'];
 

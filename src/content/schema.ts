@@ -37,6 +37,14 @@ export interface SelectedWork {
   readonly summary: string;
 }
 
+export interface IndependentProjectFact {
+  readonly id: string;
+  readonly technologies: readonly string[];
+  readonly repositoryUrl: string;
+  readonly liveUrl?: string;
+  readonly overviewUrl?: string;
+}
+
 interface IndependentProjectCopy {
   readonly title: string;
   readonly context: string;
@@ -102,6 +110,8 @@ export interface PortfolioContent {
   readonly selectedWork: readonly (SelectedWork & { readonly employerId: ExperienceId })[];
   readonly independentProjects: {
     readonly title: string;
+    readonly liveLink: string;
+    readonly overviewLink: string;
     readonly sourceLink: string;
     readonly projects: Readonly<Record<IndependentProjectId, IndependentProjectCopy>>;
   };

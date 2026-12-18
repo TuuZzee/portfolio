@@ -47,7 +47,11 @@ test('all locales cover every section, role, employer and education entry', () =
 test('translation preserves story, skill and experience-detail coverage', () => {
   const technologyNames = new Set(Object.values(technologies));
   const sharedSkillItems = ({ skillGroups }) =>
-    skillGroups.map(({ items }) => items.filter((item) => technologyNames.has(item)));
+    skillGroups.map(({ items }) =>
+      items
+        .map((item) => (item === 'Model Context Protocol (MCP)' ? technologies.mcp : item))
+        .filter((item) => technologyNames.has(item)),
+    );
 
   for (const content of contents) {
     assert.equal(content.about.length, english.about.length);
@@ -79,10 +83,10 @@ test('translation preserves story, skill and experience-detail coverage', () => 
 });
 
 test('Korean copy uses AI 활용 and retains the reviewed title and provisional credential', () => {
-  assert.equal(korean.skillGroups.find(({ id }) => id === 'backend')?.title, '백엔드 및 AI 활용');
+  assert.equal(korean.skillGroups.find(({ id }) => id === 'ai')?.title, 'AI 활용 및 연동');
   assert.equal(
     korean.independentProjects.projects.clinicalTrialsExplorer.context,
-    'AI 활용 · 데이터 시각화',
+    'AI 활용 · 백엔드 개발 · 데이터 분석',
   );
   assert.match(korean.experienceCopy.glassdome.details?.join(' ') ?? '', /AI 활용 가능성/);
   assert.doesNotMatch(JSON.stringify(korean), /AI 응용/);
@@ -90,34 +94,126 @@ test('Korean copy uses AI 활용 and retains the reviewed title and provisional 
   assert.equal(korean.educationCopy.lca.title, '전과정평가(LCA) 실무자 자격');
 });
 
-test('English and French retain the approved copy for the single independent project', () => {
+test('approved work, skill categories and project links stay in order', () => {
+  assert.deepEqual(
+    english.selectedWork.map(({ id, employerId }) => [id, employerId]),
+    [
+      ['modernization', 'glassdome'],
+      ['exchangeScalability', 'korbit'],
+      ['practices', 'glassdome'],
+    ],
+  );
+  assert.deepEqual(
+    english.skillGroups.map(({ id }) => id),
+    ['backend', 'ai', 'frontend', 'leadership', 'quality', 'cloud'],
+  );
   assert.deepEqual(independentProjects, [
     {
+      id: 'publishingHub',
+      technologies: [
+        'TypeScript',
+        'NestJS',
+        'Next.js',
+        'PostgreSQL',
+        'Drizzle ORM',
+        'Zod',
+        'MCP',
+        'Railway',
+      ],
+      repositoryUrl: 'https://github.com/TuuZzee/publication-hub',
+      liveUrl: 'https://web-production-6afe6e31.up.railway.app',
+      overviewUrl:
+        'https://github.com/TuuZzee/publication-hub/blob/main/docs/portfolio-overview.md',
+    },
+    {
       id: 'clinicalTrialsExplorer',
+      technologies: [
+        'Python',
+        'FastAPI',
+        'OpenAI API',
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Pytest',
+        'Playwright',
+      ],
       repositoryUrl: 'https://github.com/TuuZzee/clinical-trials-explorer',
     },
   ]);
+  for (const key of ['title', 'liveLink', 'sourceLink', 'overviewLink']) {
+    assert.equal(
+      new Set(contents.map((content) => content.independentProjects[key])).size,
+      locales.length,
+    );
+  }
+  for (const content of contents) {
+    const { publishingHub, clinicalTrialsExplorer } = content.independentProjects.projects;
+    assert.equal(publishingHub.title, 'Publishing Hub');
+    assert.match(publishingHub.summary, /Model Context Protocol/);
+    assert.equal(clinicalTrialsExplorer.title, 'Clinical Trials Explorer');
+    assert.match(clinicalTrialsExplorer.summary, /experimental|expérimentale|실험용/);
+    assert.match(content.experienceCopy.korbit.details.join(' '), /delayed_job/);
+  }
+});
+
+test('project copy and link labels match each locale', () => {
   assert.deepEqual(english.independentProjects, {
     title: 'Independent projects',
     sourceLink: 'View source',
+    liveLink: 'Live application',
+    overviewLink: 'Engineering overview',
     projects: {
+      publishingHub: {
+        title: 'Publishing Hub',
+        context: 'Full-Stack Engineering · MCP Integration',
+        summary:
+          'A full-stack content publishing platform with editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Built with Next.js, NestJS, and PostgreSQL, it separates AI-assisted content creation from human-controlled review and publication.',
+      },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
-        context: 'Applied AI · Data visualization',
+        context: 'Applied AI · Backend Engineering · Data Analytics',
         summary:
-          'An experimental full-stack application for exploring clinical trial data through natural-language questions and interactive charts. Combines AI-assisted query interpretation with deterministic data aggregation and optional source citations.',
+          'An experimental full-stack application that translates natural-language questions into structured clinical trial queries. A Python backend combines LLM-powered query interpretation with deterministic data retrieval and aggregation, supporting interactive visualizations and verifiable source citations.',
       },
     },
   });
   assert.deepEqual(french.independentProjects, {
     title: 'Projets personnels',
     sourceLink: 'Voir le code',
+    liveLink: 'Voir l’application',
+    overviewLink: 'Présentation technique',
     projects: {
+      publishingHub: {
+        title: 'Publishing Hub',
+        context: 'Développement full-stack · Intégration MCP',
+        summary:
+          'Une plateforme full-stack de publication de contenus intégrant des processus éditoriaux, un accès sécurisé par API et une assistance à la rédaction par IA via le Model Context Protocol (MCP). Développée avec Next.js, NestJS et PostgreSQL, elle sépare la création de contenus assistée par IA de leur validation et de leur publication, qui restent sous le contrôle de l’administrateur.',
+      },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
-        context: 'IA appliquée · Visualisation de données',
+        context: 'IA appliquée · Développement backend · Analyse de données',
         summary:
-          'Une application expérimentale full-stack permettant d’explorer les données des essais cliniques à travers des questions en langage naturel et des graphiques interactifs. Elle combine l’interprétation des questions par l’IA, l’agrégation déterministe des données et des références aux sources.',
+          'Une application full-stack expérimentale qui transforme des questions en langage naturel en requêtes structurées sur les essais cliniques. Le backend Python utilise un grand modèle de langage (LLM) pour interpréter les questions, puis des règles déterministes pour récupérer et agréger les données. Les résultats sont présentés sous forme de graphiques interactifs avec des références vérifiables.',
+      },
+    },
+  });
+  assert.deepEqual(korean.independentProjects, {
+    title: '개인 프로젝트',
+    sourceLink: '소스 코드 보기',
+    liveLink: '서비스 바로가기',
+    overviewLink: '기술 개요',
+    projects: {
+      publishingHub: {
+        title: 'Publishing Hub',
+        context: '풀스택 개발 · MCP 연동',
+        summary:
+          '편집 워크플로, 안전한 API 접근, Model Context Protocol(MCP)을 통한 AI 초안 작성 지원 기능을 갖춘 풀스택 콘텐츠 발행 플랫폼입니다. Next.js, NestJS, PostgreSQL을 기반으로 AI 보조 콘텐츠 작성과 사람이 직접 관리하는 검토 및 발행 절차를 분리했습니다.',
+      },
+      clinicalTrialsExplorer: {
+        title: 'Clinical Trials Explorer',
+        context: 'AI 활용 · 백엔드 개발 · 데이터 분석',
+        summary:
+          '자연어 질문을 구조화된 임상시험 검색 쿼리로 변환하는 실험용 풀스택 애플리케이션입니다. Python 백엔드에서 대규모 언어 모델(LLM)로 질문을 해석하고 정해진 규칙에 따라 데이터를 조회하고 집계합니다. 인터랙티브 차트로 결과를 살펴보고 인용된 출처를 확인할 수 있습니다.',
       },
     },
   });

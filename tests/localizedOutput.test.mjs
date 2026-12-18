@@ -191,7 +191,9 @@ function assertPrivacy(html, tags) {
   assert.doesNotMatch(html, /mailto:|tel:|\.pdf|<form\b|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/i);
   const approvedLinks = new Set([
     ...Object.values(publicLinks),
-    ...independentProjects.map(({ repositoryUrl }) => repositoryUrl),
+    ...independentProjects.flatMap(({ repositoryUrl, liveUrl, overviewUrl }) =>
+      [repositoryUrl, liveUrl, overviewUrl].filter(Boolean),
+    ),
   ]);
   for (const { name, attrs } of tags) {
     if (name === 'a' && !attrs.href.startsWith('#') && !attrs.href.startsWith('/')) {
@@ -201,8 +203,7 @@ function assertPrivacy(html, tags) {
 }
 
 function assertIndependentProjects(html, content) {
-  const { title, sourceLink, projects } = content.independentProjects;
-  const [{ id, repositoryUrl }] = independentProjects;
+  const { title, liveLink, sourceLink, overviewLink, projects } = content.independentProjects;
   const subsection = html.match(
     /<section aria-labelledby="independent-projects-heading"[^>]*>(.*?)<\/section>/s,
   );
@@ -214,20 +215,31 @@ function assertIndependentProjects(html, content) {
       tag,
       decode(text.trim()),
     ]),
-    [
-      ['h3', title],
-      ['h4', projects[id].title],
-    ],
+    [['h3', title], ...independentProjects.map(({ id }) => ['h4', projects[id].title])],
   );
-  assert.equal([...markup.matchAll(/<li\b/g)].length, 1);
-  assert.ok(decode(markup).includes(projects[id].context));
-  assert.ok(decode(markup).includes(projects[id].summary));
-
-  const links = [...markup.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
-  assert.equal(links.length, 1);
-  const [, linkAttributes, linkText] = links[0];
-  assert.equal(attributes(linkAttributes).href, repositoryUrl);
-  assert.equal(decode(linkText.trim()), sourceLink);
+  const articles = [...markup.matchAll(/<article[^>]*>(.*?)<\/article>/gs)];
+  assert.equal(articles.length, independentProjects.length);
+  for (const [
+    index,
+    { id, technologies, repositoryUrl, liveUrl, overviewUrl },
+  ] of independentProjects.entries()) {
+    const article = articles[index][1];
+    assert.ok(decode(article).includes(projects[id].context));
+    assert.ok(decode(article).includes(projects[id].summary));
+    assert.deepEqual(
+      [...article.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(([, text]) => decode(text.trim())),
+      technologies,
+    );
+    const links = [...article.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)];
+    assert.deepEqual(
+      links.map(([, attrs, text]) => [attributes(attrs).href, decode(text.trim())]),
+      [
+        [liveUrl, liveLink],
+        [repositoryUrl, sourceLink],
+        [overviewUrl, overviewLink],
+      ].filter(([url]) => url),
+    );
+  }
 }
 
 const scenarios = [

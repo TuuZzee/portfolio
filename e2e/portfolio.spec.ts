@@ -124,20 +124,18 @@ for (const locale of locales) {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 
-  test(`${locale}: Selected work includes the localized independent project and a keyboard-accessible source link`, async ({
+  test(`${locale}: Selected work includes localized projects and keyboard-accessible links`, async ({
     page,
   }) => {
     await page.goto(path);
-    const { title, sourceLink, projects } = content.independentProjects;
-    const [{ id, repositoryUrl }] = independentProjects;
-    const project = projects[id];
+    const { title, sourceLink, liveLink, overviewLink, projects } = content.independentProjects;
     const work = page.getByRole('region', { name: content.sections.work.title, exact: true });
     await expect(work.getByRole('heading', { level: 2 })).toHaveText(content.sections.work.title);
     await expect(work.getByRole('heading', { level: 3 })).toHaveText([
       ...content.selectedWork.map((story) => story.title),
       title,
     ]);
-    await expect(work.getByRole('article')).toHaveCount(4);
+    await expect(work.getByRole('article')).toHaveCount(5);
     for (const story of content.selectedWork) {
       const company = experience.find((employer) => employer.id === story.employerId)?.company;
       const article = work.getByRole('article', { name: story.title, exact: true });
@@ -148,18 +146,32 @@ for (const locale of locales) {
     }
 
     const subsection = work.getByRole('region', { name: title, exact: true });
-    await expect(subsection.getByRole('listitem')).toHaveCount(1);
-    const article = subsection.getByRole('article', { name: project.title, exact: true });
-    await expect(article.getByRole('heading', { level: 4 })).toHaveText(project.title);
-    await expect(article.locator('p')).toHaveText([project.context, project.summary]);
-    await expect(work.getByRole('link')).toHaveCount(1);
-    const source = article.getByRole('link', { name: sourceLink, exact: true });
-    await expect(source).toHaveAttribute('href', repositoryUrl);
-
+    await expect(subsection.locator(':scope > ul > li')).toHaveCount(2);
+    await expect(subsection.getByRole('heading', { level: 4 })).toHaveText(
+      independentProjects.map(({ id }) => projects[id].title),
+    );
+    await expect(work.getByRole('link')).toHaveCount(4);
     await page.getByRole('link', { name: content.hero.action, exact: true }).focus();
-    await page.keyboard.press('Tab');
-    await expect(source).toBeFocused();
-    await expect(source).toHaveCSS('outline-style', 'solid');
+    for (const project of independentProjects) {
+      const copy = projects[project.id];
+      const article = subsection.getByRole('article', { name: copy.title, exact: true });
+      await expect(article.getByRole('heading', { level: 4 })).toHaveText(copy.title);
+      await expect(article.locator('p')).toHaveText([copy.context, copy.summary]);
+      await expect(article.getByRole('listitem')).toHaveText([...project.technologies]);
+      const links = [
+        ...('liveUrl' in project ? [{ name: liveLink, url: project.liveUrl }] : []),
+        { name: sourceLink, url: project.repositoryUrl },
+        ...('overviewUrl' in project ? [{ name: overviewLink, url: project.overviewUrl }] : []),
+      ];
+      await expect(article.getByRole('link')).toHaveCount(links.length);
+      for (const { name, url } of links) {
+        const link = article.getByRole('link', { name, exact: true });
+        await expect(link).toHaveAttribute('href', url);
+        await page.keyboard.press('Tab');
+        await expect(link).toBeFocused();
+        await expect(link).toHaveCSS('outline-style', 'solid');
+      }
+    }
   });
 
   test(`${locale}: active navigation follows reading position and clears a stale Contact hash`, async ({
@@ -352,10 +364,7 @@ for (const locale of locales) {
     await page.locator('.experience-details summary').first().click();
     await expect(page.locator('.experience-details').first()).toHaveAttribute('open', '');
 
-    const projectSource = page.locator('#work').getByRole('link', {
-      name: content.independentProjects.sourceLink,
-      exact: true,
-    });
+    const projectItems = page.locator('#work article :is(a, li)');
     for (const width of [320, 375, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const colorScheme of ['light', 'dark'] as const) {
@@ -378,8 +387,22 @@ for (const locale of locales) {
         const themeTrigger = await page.locator('.theme-control summary').boundingBox();
         expect(languageTrigger?.y).toBe(themeTrigger?.y);
         await page.locator('.theme-control summary').click();
-        await projectSource.scrollIntoViewIfNeeded();
-        await expect(projectSource).toBeInViewport();
+        expect(
+          await projectItems.evaluateAll((items) =>
+            items.every((item) => {
+              const rect = item.getBoundingClientRect();
+              return (
+                rect.left >= 0 &&
+                rect.right <= window.innerWidth &&
+                item.scrollWidth <= item.clientWidth
+              );
+            }),
+          ),
+        ).toBe(true);
+        for (const link of await page.locator('#work a').all()) {
+          await link.scrollIntoViewIfNeeded();
+          await expect(link).toBeInViewport();
+        }
         const footer = page.getByRole('contentinfo');
         await footer.scrollIntoViewIfNeeded();
         await expect(

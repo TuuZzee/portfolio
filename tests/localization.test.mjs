@@ -167,7 +167,7 @@ test('project copy and link labels match each locale', () => {
         title: 'Publishing Hub',
         context: 'Full-Stack Engineering · MCP Integration',
         summary:
-          'A full-stack content publishing platform combining editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Designed around a dedicated backend, transactional data management, and human-controlled publication.',
+          'A full-stack content publishing platform with editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Built with Next.js, NestJS, and PostgreSQL, it separates AI-assisted content creation from human-controlled review and publication.',
       },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
@@ -187,7 +187,7 @@ test('project copy and link labels match each locale', () => {
         title: 'Publishing Hub',
         context: 'Développement full-stack · Intégration MCP',
         summary:
-          'Une plateforme full-stack de publication de contenus qui associe gestion éditoriale, accès sécurisé par API et aide à la rédaction par IA via le Model Context Protocol (MCP). Elle repose sur un backend dédié et une gestion transactionnelle des données. La décision de publier reste entre les mains de l’équipe éditoriale.',
+          'Une plateforme full-stack de publication de contenus intégrant des processus éditoriaux, un accès sécurisé par API et une assistance à la rédaction par IA via le Model Context Protocol (MCP). Développée avec Next.js, NestJS et PostgreSQL, elle sépare la création de contenus assistée par IA de leur validation et de leur publication, qui restent sous le contrôle de l’administrateur.',
       },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
@@ -207,7 +207,7 @@ test('project copy and link labels match each locale', () => {
         title: 'Publishing Hub',
         context: '풀스택 개발 · MCP 연동',
         summary:
-          '편집 절차 관리, 안전한 API 접근, Model Context Protocol(MCP)을 통한 AI 초안 작성 지원을 결합한 풀스택 콘텐츠 발행 플랫폼입니다. 전용 백엔드에서 트랜잭션 단위로 데이터를 관리하며, 발행 여부는 사람이 결정합니다.',
+          '편집 워크플로, 안전한 API 접근, Model Context Protocol(MCP)을 통한 AI 초안 작성 지원 기능을 갖춘 풀스택 콘텐츠 발행 플랫폼입니다. Next.js, NestJS, PostgreSQL을 기반으로 AI 보조 콘텐츠 작성과 사람이 직접 관리하는 검토 및 발행 절차를 분리했습니다.',
       },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',

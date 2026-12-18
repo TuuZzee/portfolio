@@ -4,16 +4,16 @@ import type { PortfolioContent } from '../schema';
 export const frenchContent = {
   locale: 'fr',
   metadata: {
-    title: 'Guillaume Becker | Ingénieur logiciel senior et responsable d’équipe technique',
+    title: 'Guillaume Becker | Ingénieur logiciel senior & Lead technique',
     description:
       'Ingénieur logiciel senior et responsable d’équipe technique basé à Séoul, spécialisé en développement full-stack, architecture logicielle, développement produit et IA appliquée.',
     ogLocale: 'fr_FR',
   },
   hero: {
     discipline: 'Ingénierie logicielle · Full-stack · IA appliquée',
-    heading: 'Ingénieur logiciel senior et responsable d’équipe technique',
+    heading: 'Ingénieur logiciel senior & Lead technique',
     introduction:
-      'Ingénieur logiciel basé à Séoul, je développe des produits logiciels, conçois des architectures applicatives et dirige des équipes techniques depuis plus de 11 ans. Je reste très impliqué dans la réalisation technique, du frontend au backend, en passant par le développement produit et l’IA appliquée.',
+      'Ingénieur logiciel basé à Séoul, je possède plus de 11 ans d’expérience dans le développement de produits logiciels, la conception d’architectures applicatives et la direction d’équipes techniques. Je combine développement full-stack, leadership technique, développement de produits et un intérêt croissant pour l’IA appliquée, tout en restant impliqué dans la réalisation technique.',
     action: 'Découvrir mes projets',
   },
   sections: {
@@ -69,13 +69,13 @@ export const frenchContent = {
       title: 'Faire évoluer une plateforme d’échange de cryptomonnaies en pleine croissance',
       context: 'Développement full-stack et montée en charge',
       summary:
-        'Conçu et développé un système d’ordres stop avec le trader de l’entreprise. Des tâches asynchrones sous Ruby on Rails géraient les nouvelles tentatives et les exécutions concurrentes tout en évitant les doublons. Participé à la migration de l’application web de Heroku vers AWS dans le cadre de la séparation des services web et API, en pleine croissance du marché.',
+        'Conçu et développé un système d’ordres stop avec le trader de l’entreprise. Des tâches asynchrones sous Ruby on Rails géraient les nouvelles tentatives et les exécutions concurrentes tout en évitant les doublons. Participé à la migration de l’application web de Heroku vers AWS dans le cadre de la séparation des services web et API, dans un contexte de forte croissance du marché.',
     },
     {
       id: 'practices',
       employerId: 'glassdome',
       title: 'Ancrer les pratiques d’ingénierie dans le travail quotidien',
-      context: 'Expérience développeur & direction d’équipe',
+      context: 'Expérience des développeurs & direction d’équipe',
       summary:
         'Piloté des travaux visant à faciliter l’adoption des pratiques d’ingénierie grâce à une documentation claire, aux revues de code, aux bases de test et aux contrôles automatisés. L’objectif était d’aider les équipes à prendre des décisions cohérentes sans ralentir les livraisons quotidiennes.',
     },
@@ -90,7 +90,7 @@ export const frenchContent = {
         title: 'Publishing Hub',
         context: 'Développement full-stack · Intégration MCP',
         summary:
-          'Une plateforme full-stack de publication de contenus qui associe gestion éditoriale, accès sécurisé par API et aide à la rédaction par IA via le Model Context Protocol (MCP). Elle repose sur un backend dédié et une gestion transactionnelle des données. La décision de publier reste entre les mains de l’équipe éditoriale.',
+          'Une plateforme full-stack de publication de contenus intégrant des processus éditoriaux, un accès sécurisé par API et une assistance à la rédaction par IA via le Model Context Protocol (MCP). Développée avec Next.js, NestJS et PostgreSQL, elle sépare la création de contenus assistée par IA de leur validation et de leur publication, qui restent sous le contrôle de l’administrateur.',
       },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',
@@ -149,7 +149,7 @@ export const frenchContent = {
       summary:
         'Développé et maintenu des services financiers et de trading de cryptomonnaies, du frontend au backend et à l’infrastructure cloud. Contribué aux fonctionnalités de trading, à la modernisation des applications, à l’intégration de services financiers externes, à la montée en charge et à l’exploitation en production.',
       details: [
-        'Conçu et développé avec le trader de l’entreprise un système d’ordres stop en Ruby on Rails. Utilisé la bibliothèque delayed_job pour gérer les nouvelles tentatives et les exécutions concurrentes et éviter les ordres en double.',
+        'Conçu et développé un système d’ordres stop avec le trader de l’entreprise, en utilisant Ruby on Rails et delayed_job pour le traitement asynchrone des ordres, avec des mécanismes de gestion des nouvelles tentatives, des exécutions concurrentes et de prévention des ordres en double.',
         'Participé à l’ajout de nouvelles cryptomonnaies sur la plateforme.',
         'Développé les volets frontend et backend des transferts de fonds reliant des services financiers externes aux comptes de la plateforme.',
         'Introduit React dans une application Rails qui reposait sur jQuery.',
@@ -193,6 +193,7 @@ export const frenchContent = {
     {
       id: 'ai',
       title: 'IA appliquée et intégrations',
+      note: 'Expérience pratique acquise à travers des travaux de recherche en entreprise, des preuves de concept et des projets full-stack personnels.',
       items: [
         'Intégration de LLM',
         tech.openai,

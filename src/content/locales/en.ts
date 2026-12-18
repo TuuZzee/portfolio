@@ -18,7 +18,7 @@ export const en = {
     discipline: 'Software Engineering · Full-Stack · Applied AI',
     heading: 'Senior Software Engineer & Engineering Leader',
     introduction:
-      "I'm a software engineer based in Seoul with 11+ years of experience building software products, designing application architectures, and leading engineering teams. My work spans frontend and backend development, product engineering, and applied AI, with a strong focus on hands-on technical delivery.",
+      "I'm a software engineer based in Seoul with 11+ years of experience building software products, designing application architectures, and leading engineering teams. I combine hands-on full-stack development with technical leadership, product engineering, and a growing focus on applied AI.",
     action: 'Explore my work',
   },
   sections: {
@@ -117,7 +117,7 @@ export const experienceCopy = {
     summary:
       'Developed and maintained cryptocurrency trading and financial services across frontend, backend, and cloud infrastructure. Contributed to trading functionality, application modernization, external financial service integrations, scalability initiatives, and production operations.',
     details: [
-      "Designed and implemented a stop order system in collaboration with the company's trader using Ruby on Rails and the delayed_job library, handling retries, concurrent execution, and duplicate order prevention.",
+      "Designed and implemented a stop order system in collaboration with the company's trader, using Ruby on Rails and delayed_job for asynchronous order processing, with mechanisms to handle retries, concurrent execution, and duplicate order prevention.",
       'Contributed to integrating additional cryptocurrencies into the exchange platform.',
       'Developed both frontend and backend functionality for remittance workflows integrating external financial services with exchange accounts.',
       'Introduced React into an existing Rails application previously relying on jQuery.',
@@ -162,6 +162,7 @@ export const skillGroups = [
   {
     id: 'ai',
     title: 'Applied AI & Integrations',
+    note: 'Practical experience gained through professional research, proofs of concept, and independent full-stack projects.',
     items: [
       'LLM integration',
       tech.openai,
@@ -283,7 +284,7 @@ export const englishContent = {
         title: 'Publishing Hub',
         context: 'Full-Stack Engineering · MCP Integration',
         summary:
-          'A full-stack content publishing platform combining editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Designed around a dedicated backend, transactional data management, and human-controlled publication.',
+          'A full-stack content publishing platform with editorial workflows, secure API access, and AI-assisted drafting through the Model Context Protocol (MCP). Built with Next.js, NestJS, and PostgreSQL, it separates AI-assisted content creation from human-controlled review and publication.',
       },
       clinicalTrialsExplorer: {
         title: 'Clinical Trials Explorer',

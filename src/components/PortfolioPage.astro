@@ -7,7 +7,7 @@ import SelectedWork from '../components/SelectedWork.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { getContent } from '../content';
-import { education, profile, publicLinks } from '../content/facts';
+import { education, publicLinks } from '../content/facts';
 import type { EducationFact, Locale } from '../content/schema';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -31,7 +31,7 @@ const educationEntries: readonly (EducationFact & { title: string })[] = educati
     <section class="hero" aria-labelledby="hero-heading">
       <div>
         <p class="mb-5 text-sm font-semibold tracking-widest text-interactive uppercase">
-          {content.hero.discipline} · {content.locationLabels[profile.location]}
+          {content.hero.discipline}
         </p>
         <h1
           id="hero-heading"

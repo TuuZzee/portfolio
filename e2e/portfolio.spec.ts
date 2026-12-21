@@ -373,10 +373,15 @@ for (const locale of locales) {
     page,
   }) => {
     await page.goto(path);
-    await page.locator('.experience-details summary').first().click();
-    await expect(page.locator('.experience-details').first()).toHaveAttribute('open', '');
+    const glassdome = page.locator('article[aria-labelledby="company-glassdome"] details');
+    await glassdome.locator('summary').click();
+    await expect(glassdome).toHaveAttribute('open', '');
+    const details = glassdome.locator('li');
+    await expect(details).toHaveText(content.experienceCopy.glassdome.details ?? []);
+    await expect(details.nth(1)).toBeVisible();
+    await expect(details.nth(4)).toBeVisible();
 
-    const projectItems = page.locator('#work article :is(a, li)');
+    const responsiveItems = page.locator('#work article :is(a, li)').or(details);
     for (const width of [320, 375, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       for (const colorScheme of ['light', 'dark'] as const) {
@@ -400,7 +405,7 @@ for (const locale of locales) {
         expect(languageTrigger?.y).toBe(themeTrigger?.y);
         await page.locator('.theme-control summary').click();
         expect(
-          await projectItems.evaluateAll((items) =>
+          await responsiveItems.evaluateAll((items) =>
             items.every((item) => {
               const rect = item.getBoundingClientRect();
               return (

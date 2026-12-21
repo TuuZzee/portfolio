@@ -82,6 +82,29 @@ test('translation preserves story, skill and experience-detail coverage', () => 
   }
 });
 
+test('Glassdome product and deployment contributions use the approved wording and order', () => {
+  const approved = {
+    en: [
+      'Contributed to the development and delivery of both Product Carbon Footprint (PCF) and Continuous Improvement (CI) solutions, supporting carbon management and manufacturing operations.',
+      'Helped make the software platform portable across deployment models, supporting both cloud-hosted SaaS and on-premises deployments at customer sites.',
+    ],
+    fr: [
+      'Contribué au développement et à la livraison de solutions d’empreinte carbone des produits (PCF) et d’amélioration continue (CI), destinées à la gestion des émissions de carbone et aux opérations industrielles.',
+      'Contribué à rendre la plateforme logicielle portable entre différents modes de déploiement, permettant son utilisation en mode SaaS hébergé dans le cloud ou son déploiement sur site chez les clients (on-premises).',
+    ],
+    ko: [
+      '제품 탄소발자국(PCF) 및 지속적 개선(CI) 솔루션의 개발과 제공에 기여하며 탄소 관리와 제조 운영을 지원했습니다.',
+      '다양한 배포 환경에서 사용할 수 있도록 소프트웨어 플랫폼의 이식성을 개선하는 데 기여했습니다. 이를 통해 클라우드 기반 SaaS와 고객사 현장의 온프레미스 배포를 모두 지원했습니다.',
+    ],
+  };
+
+  for (const { locale, experienceCopy } of contents) {
+    const { details } = experienceCopy.glassdome;
+    assert.equal(details.length, 9);
+    assert.deepEqual([details[1], details[4]], approved[locale]);
+  }
+});
+
 test('Korean copy uses AI 활용 and retains the reviewed title and provisional credential', () => {
   assert.equal(korean.skillGroups.find(({ id }) => id === 'ai')?.title, 'AI 활용 및 연동');
   assert.equal(

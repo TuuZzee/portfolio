@@ -83,8 +83,10 @@ export const experienceCopy = {
       'Led frontend engineering and worked with backend, Product, Design, and QA teams to modernize the platform while delivering new features. Helped design shared authentication and API foundations, established frontend engineering standards, and contributed to applied AI research, proofs of concept, security, and compliance.',
     details: [
       'Led a frontend team that numbered up to seven engineers when I joined, with mentoring, technical direction, hiring involvement and delivery coordination.',
+      'Contributed to the development and delivery of both Product Carbon Footprint (PCF) and Continuous Improvement (CI) solutions, supporting carbon management and manufacturing operations.',
       'Assessed legacy frontend applications and drove a phased migration toward a modular React/Next.js workspace alongside ongoing product delivery.',
       'Helped establish shared foundations for customer and admin manufacturing applications, including reusable domain modules and authentication/API infrastructure.',
+      'Helped make the software platform portable across deployment models, supporting both cloud-hosted SaaS and on-premises deployments at customer sites.',
       'Improved architecture documentation, development standards, review practices, testing foundations and CI/CD automation in collaboration with Product, Design, QA and backend teams.',
       'Established frontend governance through ADRs, coding standards, onboarding frameworks, review processes, release practices and architecture guidelines adopted across the engineering organization.',
       'Explored Applied AI opportunities through technical research and proof-of-concepts, including AI-assisted development workflows and automation for manufacturing sustainability applications.',

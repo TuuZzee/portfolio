@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@tabler/icons-astro':
+        specifier: 3.59.0
+        version: 3.59.0(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -964,6 +967,14 @@ packages:
 
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
+
+  '@tabler/icons-astro@3.59.0':
+    resolution: {integrity: sha512-IBAwXaUzshuEN1p8GNc+aq7kImOMwriCgv48Mhs6avXpG4wIV/5qgiUCXvpYPeGc1v/i0WSk4VvCL/SkZvag3A==}
+    peerDependencies:
+      astro: '>=4.0.0'
+
+  '@tabler/icons@3.59.0':
+    resolution: {integrity: sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w==}
 
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
@@ -3216,6 +3227,13 @@ snapshots:
       '@types/hast': 3.0.5
 
   '@shikijs/vscode-textmate@10.1.0': {}
+
+  '@tabler/icons-astro@3.59.0(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      '@tabler/icons': 3.59.0
+      astro: 7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
+
+  '@tabler/icons@3.59.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:

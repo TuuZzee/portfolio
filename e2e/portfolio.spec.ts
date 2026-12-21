@@ -95,6 +95,18 @@ for (const locale of locales) {
     }
   });
 
+  test(`${locale}: only skill category headings have decorative icons`, async ({ page }) => {
+    await page.goto(path);
+    const skills = page.locator('#skills');
+    await expect(skills.locator('svg')).toHaveCount(content.skillGroups.length);
+    for (const { title } of content.skillGroups) {
+      const heading = skills.getByRole('heading', { level: 3, name: title, exact: true });
+      const icon = heading.locator('svg');
+      await expect(icon).toBeVisible();
+      await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+
   test(`${locale}: footer links remain visible and keyboard accessible`, async ({ page }) => {
     await page.goto(path);
     const footer = page.getByRole('contentinfo');

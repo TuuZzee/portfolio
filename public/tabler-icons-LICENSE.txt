@@ -1,4 +1,4 @@
-Tabler Icons: device-desktop, sun and moon
+Tabler Icons: device-desktop, sun, moon, server, brain, browser, sitemap, checks and cloud
 https://github.com/tabler/tabler-icons
 
 MIT License

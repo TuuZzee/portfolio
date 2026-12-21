@@ -52,7 +52,7 @@ interface IndependentProjectCopy {
 }
 
 export interface SkillGroup {
-  readonly id: string;
+  readonly id: 'backend' | 'ai' | 'frontend' | 'leadership' | 'quality' | 'cloud';
   readonly title: string;
   readonly items: readonly string[];
   readonly note?: string;
